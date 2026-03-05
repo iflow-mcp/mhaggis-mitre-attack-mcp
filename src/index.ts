@@ -53,13 +53,15 @@ const ATTACK_DOMAIN = process.env.ATTACK_DOMAIN || 'enterprise-attack';
 
 // Auto-index on startup
 async function autoIndex(): Promise<void> {
+  // Skip auto-indexing to avoid network issues
+  console.error(`[mitre-attack-mcp] Using existing database at ${getDbPath()}`);
   initDb();
-  
-  if (needsIndexing()) {
-    console.error(`[mitre-attack-mcp] Auto-indexing ${ATTACK_DOMAIN}...`);
-    const result = await parseAndIndexBundle(ATTACK_DOMAIN);
-    console.error(`[mitre-attack-mcp] Indexed ${result.techniques} techniques, ${result.groups} groups, ${result.software} software`);
-  }
+//   
+//   if (needsIndexing()) {
+//     console.error(`[mitre-attack-mcp] Auto-indexing ${ATTACK_DOMAIN}...`);
+//     const result = await parseAndIndexBundle(ATTACK_DOMAIN);
+//     console.error(`[mitre-attack-mcp] Indexed ${result.techniques} techniques, ${result.groups} groups, ${result.software} software`);
+//   }
 }
 
 // Create MCP server
